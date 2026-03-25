@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mini Game - Entre Nós Dois</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f0f14;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .game {
+        background: #1c1c24;
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h1 {
+        font-size: 20px;
+    }
+    button {
+        margin: 10px;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #ff1e4d;
+    }
+</style>
+</head>
+<body>
+
+<div class="game">
+    <h1 id="text">Você acorda e pega o celular. Tem uma mensagem minha.</h1>
+    <div id="choices"></div>
+</div>
+
+<script>
+let thought = false;
+
+function setScene(text, options) {
+    document.getElementById("text").innerText = text;
+    let choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt.text;
+        btn.onclick = opt.action;
+        choicesDiv.appendChild(btn);
+    });
+}
+
+function secretEnding() {
+    setScene("Não importa o caminho que você escolha aqui… no final sempre volta pra mesma coisa: você.\n\nNão é sobre mensagens, nem sobre sair, nem sobre responder rápido.\nÉ sobre como você virou alguém que eu realmente me importo.\n\nDe um jeito tranquilo, sem forçar nada, você foi ganhando espaço.\nE quando eu percebi, já tava pensando em você do nada.\n\nEu amo você, do meu jeito, sem pressão, mas de verdade 💖", []);
+}
+
+// INÍCIO
+setScene("Você acorda e pega o celular. Tem uma mensagem minha.", [
+    { text: "Abrir na hora", action: () => sceneA() },
+    { text: "Deixar pra depois", action: () => sceneB() }
+]);
+
+function sceneA() {
+    thought = true;
+    setScene("Você abre e vê: 'bom dia, tava pensando em vc'", [
+        { text: "Responder 'eu tbm'", action: () => sceneC() },
+        { text: "Só visualizar", action: () => sceneD() }
+    ]);
+}
+
+function sceneB() {
+    setScene("Você deixa pra depois, mas acaba pensando em mim.", [
+        { text: "Responder depois", action: () => sceneC() },
+        { text: "Ignorar o dia todo", action: () => sceneE() }
+    ]);
+}
+
+function sceneC() {
+    setScene("A conversa flui... eu te chamo pra sair.", [
+        { text: "Aceitar", action: () => ending1() },
+        { text: "Inventar desculpa", action: () => ending2() }
+    ]);
+}
+
+function sceneD() {
+    setScene("Você visualiza e não responde. Eu mando outra mensagem.", [
+        { text: "Responder agora", action: () => sceneC() },
+        { text: "Ignorar de novo", action: () => ending3() }
+    ]);
+}
+
+function sceneE() {
+    setScene("O dia passa estranho.", [
+        { text: "Mandar mensagem à noite", action: () => sceneC() },
+        { text: "Deixar quieto", action: () => ending4() }
+    ]);
+}
+
+// FINAIS
+function ending1() {
+    if (thought) return secretEnding();
+    setScene("A gente sai, ri de coisa boba... tudo fica melhor com você.\n\nEu amo estar com você, de um jeito leve, só sendo nós dois 💙", []);
+}
+
+function ending2() {
+    setScene("Você não vem, mas a gente continua conversando.\n\nVocê é alguém que realmente importa pra mim, mais do que eu mostro 💛", []);
+}
+
+function ending3() {
+    setScene("Você some e eu fico pensando.\n\nPorque quando é você, não é indiferente... você tem um peso diferente pra mim 🖤", []);
+}
+
+function ending4() {
+    setScene("O dia termina quieto.\n\nMesmo assim, você aparece nos meus pensamentos.\nVocê é especial pra mim 🤍", []);
+}
+</script>
+
+</body>
+</html>
